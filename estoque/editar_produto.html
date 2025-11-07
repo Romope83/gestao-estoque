@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Editar Produto{% endblock %}
+
+{% block content %}
+    <h2>Editando: {{ produto.nome_produto }}</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div style="margin-bottom: 1rem;">
+            <label for="nome_produto">Nome do Produto:</label><br>
+            <input type="text" id="nome_produto" name="nome_produto" value="{{ produto.nome_produto }}" required>
+        </div>
+        <div style="margin-bottom: 1rem;">
+            <label for="limite_produto">Limite do Produto:</label><br>
+            <input type="number" id="limite_produto" name="limite_produto" value="{{ produto.limite_produto }}" required>
+        </div>
+        <div style="margin-bottom: 1rem;">
+            <label for="qtd_atual">Quantidade Atual:</label><br>
+            <input type="number" id="qtd_atual" name="qtd_atual" value="{{ produto.qtd_atual }}" required>
+        </div>
+        <button type="submit" class="btn">Salvar Alterações</button>
+    </form>
+{% endblock %}
